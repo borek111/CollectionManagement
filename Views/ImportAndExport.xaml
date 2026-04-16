@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionManagement.Views.ImportAndExport"
+             Title="Eksport i Import"
+             BackgroundColor="#f4f6f7">
+    <VerticalStackLayout Padding="20" Spacing="20">
+        <Label Text="Zarządzaj plikami kolekcji:" TextColor="#2c3e50" FontAttributes="Bold" FontSize="18" HorizontalOptions="Center" />
+        
+        <Frame BackgroundColor="White" Padding="15" CornerRadius="10">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Eksport" FontAttributes="Bold" TextColor="Black" FontSize="16"/>
+                <Label Text="Zapisz kolekcję do wybranego pliku tekstowego:" TextColor="#7f8c8d" FontSize="12"/>
+                <Button Text="Wybierz lokalizację i Eksportuj" Clicked="OnExportClicked" BackgroundColor="#f39c12" TextColor="White" Padding="15" CornerRadius="8" FontAttributes="Bold" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame BackgroundColor="White" Padding="15" CornerRadius="10">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Import" FontAttributes="Bold" TextColor="Black" FontSize="16"/>
+                <Label Text="Wybierz wcześniej wyeksportowany plik, aby powiększyć tę kolekcję:" TextColor="#7f8c8d" FontSize="12"/>
+                <Button Text="Wybierz plik i Importuj" Clicked="OnImportClicked" BackgroundColor="#27ae60" TextColor="White" Padding="15" CornerRadius="8" FontAttributes="Bold" />
+            </VerticalStackLayout>
+        </Frame>
+    </VerticalStackLayout>
+</ContentPage>

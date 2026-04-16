@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionManagement.Views.CollectionViewPage"
+             BackgroundColor="#fcfcfc">
+    <Grid RowDefinitions="Auto, *, Auto" Padding="15">
+        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" Margin="0,0,0,15">
+            <Button Text="Skasuj kolekcję" Clicked="OnDeleteCollectionClicked" BackgroundColor="#e74c3c" TextColor="White" Padding="10" CornerRadius="8" FontAttributes="Bold" />
+            <Button Text="Podsumowanie" Clicked="OnSummaryClicked" BackgroundColor="#8e44ad" TextColor="White" Padding="10" CornerRadius="8" FontAttributes="Bold" />
+            <Button Text="Kopia zapasowa" Clicked="OnImportExportClicked" BackgroundColor="#34495e" TextColor="White" Padding="10" CornerRadius="8" FontAttributes="Bold" />
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="1" x:Name="ItemsList" SelectionMode="Single" SelectionChanged="OnItemSelected">
+            <CollectionView.Header>
+                <Grid ColumnDefinitions="*,*,*,*,*" Padding="10" BackgroundColor="#34495e">
+                    <Label Text="Nazwa" TextColor="White" FontAttributes="Bold" />
+                    <Label Text="Cena" TextColor="White" Grid.Column="1" FontAttributes="Bold" />
+                    <Label Text="Status" TextColor="White" Grid.Column="2" FontAttributes="Bold" />
+                    <Label Text="Ocena" TextColor="White" Grid.Column="3" FontAttributes="Bold" />
+                    <Label x:Name="CustomColHeader" TextColor="White" Grid.Column="4" FontAttributes="Bold" />
+                </Grid>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,*,*,*,*" Padding="10" BackgroundColor="#ecf0f1" Margin="0,2">
+                        <Label Text="{Binding name}" TextColor="{Binding TextColor}" VerticalOptions="Center" />
+                        <Label Text="{Binding price}" Grid.Column="1" TextColor="{Binding TextColor}" VerticalOptions="Center" />
+                        <Label Text="{Binding status}" Grid.Column="2" TextColor="{Binding TextColor}" VerticalOptions="Center" />
+                        <Label Text="{Binding mark}" Grid.Column="3" TextColor="{Binding TextColor}" VerticalOptions="Center" />
+                        <Label Text="{Binding CustomColumnValue}" Grid.Column="4" TextColor="{Binding TextColor}" VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Text="Dodaj nowy przedmiot" Clicked="OnAddItemClicked" BackgroundColor="#27ae60" TextColor="White" FontAttributes="Bold" Padding="15" CornerRadius="8" />
+    </Grid>
+</ContentPage>

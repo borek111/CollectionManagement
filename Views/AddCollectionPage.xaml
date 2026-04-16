@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionManagement.Views.AddCollectionPage"
+             Title="Dodaj Kolekcję"
+             BackgroundColor="#f5f5f5">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="Nazwa kolekcji:" TextColor="#333333" FontAttributes="Bold" FontSize="16" />
+            <Entry x:Name="NameEntry" Placeholder="Np. Książki" PlaceholderColor="#7f8c8d" BackgroundColor="White" TextColor="Black" />
+
+            <Label Text="Domyślne kolumny (zawsze dostępne):" TextColor="#333333" FontAttributes="Bold" FontSize="16" />
+            <Frame BackgroundColor="White" BorderColor="#dfe6e9" CornerRadius="8" Padding="12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="• Nazwa" TextColor="#2c3e50" />
+                    <Label Text="• Cena" TextColor="#2c3e50" />
+                    <Label Text="• Status" TextColor="#2c3e50" />
+                    <Label Text="• Ocena" TextColor="#2c3e50" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Kolumny opcjonalne:" TextColor="#333333" FontAttributes="Bold" FontSize="16" />
+            <VerticalStackLayout x:Name="OptionalColumnsContainer" Spacing="10">
+            </VerticalStackLayout>
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Dodaj kolejną kolumnę opcjonalną" Clicked="OnAddOptionalColumnClicked" BackgroundColor="#16a085" TextColor="White" FontAttributes="Bold" Padding="12" CornerRadius="8" HorizontalOptions="FillAndExpand" />
+                <Button Text="Usuń ostatnią" Clicked="OnRemoveOptionalColumnClicked" BackgroundColor="#c0392b" TextColor="White" FontAttributes="Bold" Padding="12" CornerRadius="8" HorizontalOptions="FillAndExpand" />
+            </HorizontalStackLayout>
+
+            <Button Text="Zapisz" Clicked="OnSaveClicked" BackgroundColor="#2980b9" TextColor="White" FontAttributes="Bold" Padding="15" CornerRadius="8" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

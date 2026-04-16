@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionManagement.Views.SummaryPage"
+             Title="Podsumowanie" BackgroundColor="#bdc3c7">
+    <VerticalStackLayout Padding="30" Spacing="25" HorizontalOptions="Center" VerticalOptions="Center">
+        <Frame Padding="20" BackgroundColor="#ecf0f1" CornerRadius="15">
+            <VerticalStackLayout Spacing="15">
+                <Label x:Name="TitleLabel" TextColor="#2c3e50" FontAttributes="Bold" FontSize="20" HorizontalOptions="Center" />
+                <Label x:Name="TotalLabel" FontSize="18" TextColor="#2c3e50" />
+                <Label x:Name="SoldLabel" FontSize="18" TextColor="#c0392b" />
+                <Label x:Name="ForSaleLabel" FontSize="18" TextColor="#f39c12" />
+                <Label x:Name="ToBuyLabel" FontSize="18" TextColor="#8e44ad" />
+            </VerticalStackLayout>
+        </Frame>
+    </VerticalStackLayout>
+</ContentPage>

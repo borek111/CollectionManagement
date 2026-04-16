@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionManagement.Views.MainPage"
+             Title="Moje Kolekcje" BackgroundColor="#ecf0f1">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+        <Label Text="System Zarządzania Kolekcjonerstwem" 
+               TextColor="#2c3e50"
+               FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,0,0,20"/>
+        
+        <CollectionView Grid.Row="1" x:Name="CollectionsList" 
+                        SelectionMode="Single" SelectionChanged="OnCollectionSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="15" BackgroundColor="#2C3E50" CornerRadius="10">
+                        <Label Text="{Binding Name}" TextColor="White" FontSize="18" FontAttributes="Bold" />
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Text="Dodaj nową kolekcję" 
+                Clicked="OnAddCollectionClicked" 
+                BackgroundColor="#27AE60" TextColor="White" 
+                FontSize="16" FontAttributes="Bold" CornerRadius="10" Padding="15"/>
+    </Grid>
+
+</ContentPage>
